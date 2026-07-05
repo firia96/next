@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LEAD Next 미션 다이어리 · 1~2차시</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.css">
+<style>
+  :root{
+    --cream:#FAF6EE;
+    --cream-deep:#F1E9D8;
+    --ink:#232A3B;
+    --ink-soft:#5B6270;
+    --coral:#FF6B4A;
+    --coral-deep:#E5502F;
+    --teal:#1F8A8A;
+    --teal-soft:#DCEFEE;
+    --gold:#E8B84B;
+    --pink:#F6C9D3;
+    --line:#E4DAC5;
+    --card:#FFFFFF;
+    --radius:18px;
+    --shadow: 0 10px 30px -14px rgba(35,42,59,0.18);
+    font-size:16px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'PretendardVariable','Pretendard',-apple-system,BlinkMacSystemFont,sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .bg-blobs{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;}
+  .bg-blobs span{position:absolute;border-radius:50%;filter:blur(60px);opacity:.45;}
+  .bg-blobs span:nth-child(1){width:420px;height:420px;background:var(--pink);top:-160px;left:-120px;}
+  .bg-blobs span:nth-child(2){width:360px;height:360px;background:var(--teal-soft);bottom:-140px;right:-100px;}
+  .bg-blobs span:nth-child(3){width:260px;height:260px;background:var(--gold);opacity:.18;top:40%;right:10%;}
+
+  .wrap{max-width:980px;margin:0 auto;padding:28px 20px 90px;}
+
+  /* ---------- Header ---------- */
+  header.top{
+    display:flex;flex-direction:column;gap:18px;margin-bottom:26px;
+  }
+  .eyebrow{
+    display:flex;align-items:center;gap:10px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--coral-deep);font-weight:600;
+  }
+  .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--coral);box-shadow:0 0 0 4px rgba(255,107,74,.18);}
+  h1.title{
+    font-family:'Gowun Batang',serif;
+    font-weight:700;
+    font-size:clamp(30px,5vw,44px);
+    margin:0;
+    color:var(--ink);
+    letter-spacing:-.01em;
+  }
+  h1.title em{
+    font-style:normal;color:var(--coral-deep);
+    background:linear-gradient(180deg,transparent 62%, rgba(255,107,74,.22) 62%);
+  }
+  .subtitle{color:var(--ink-soft);font-size:15px;max-width:640px;}
+
+  /* ---------- Tabs ---------- */
+  nav.tabs{
+    display:flex;gap:8px;flex-wrap:wrap;
+    padding:6px;background:var(--card);border-radius:16px;
+    box-shadow:var(--shadow);border:1px solid var(--line);
+  }
+  nav.tabs button{
+    flex:1 1 auto;min-width:130px;
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    padding:12px 14px;border:none;border-radius:11px;background:transparent;
+    font-family:inherit;font-size:14.5px;font-weight:600;color:var(--ink-soft);
+    cursor:pointer;transition:.18s ease;
+  }
+  nav.tabs button svg{width:17px;height:17px;flex:none;}
+  nav.tabs button:hover{background:var(--cream-deep);color:var(--ink);}
+  nav.tabs button.active{background:var(--ink);color:#fff;}
+  nav.tabs button.active svg{stroke:#fff;}
+
+  main{margin-top:26px;}
+  .panel{display:none;animation:fade .35s ease;}
+  .panel.active{display:block;}
+  @keyframes fade{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+
+  .panel-head{margin-bottom:20px;}
+  .panel-head h2{
+    font-family:'Gowun Batang',serif;font-size:26px;margin:0 0 6px;color:var(--ink);
+  }
+  .panel-head p{margin:0;color:var(--ink-soft);font-size:14.5px;}
+
+  /* ---------- Mission Cards (prompts) ---------- */
+  .mission-card{
+    position:relative;
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px 26px 24px;margin-bottom:26px;box-shadow:var(--shadow);
+    overflow:hidden;
+  }
+  .mission-card::before{
+    content:'';position:absolute;top:0;left:0;bottom:0;width:6px;
+  }
+  .mission-card.m01::before{background:var(--coral);}
+  .mission-card.m02::before{background:var(--teal);}
+  .mission-card.g01::before{background:var(--gold);}
+  .mission-card.g02::before{background:#8B7FD1;}
+
+  .stamp{
+    position:absolute;top:18px;right:22px;
+    font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;
+    letter-spacing:.08em;color:#fff;background:var(--ink);
+    padding:5px 11px;border-radius:999px;transform:rotate(3deg);
+    opacity:.9;
+  }
+  .mission-card.m01 .stamp{background:var(--coral-deep);}
+  .mission-card.m02 .stamp{background:var(--teal);}
+  .mission-card.g01 .stamp{background:#B4870F;}
+  .mission-card.g02 .stamp{background:#5E52A8;}
+
+  .mission-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;padding-right:90px;}
+  .mission-head h3{font-family:'Gowun Batang',serif;font-size:21px;margin:0;color:var(--ink);}
+  .mission-head .tag{
+    font-size:12px;color:var(--ink-soft);background:var(--cream-deep);
+    padding:3px 9px;border-radius:999px;
+  }
+  .mission-desc{color:var(--ink-soft);font-size:14px;margin:8px 0 16px;}
+
+  .mode-toggle{display:flex;gap:6px;margin-bottom:14px;}
+  .mode-toggle button{
+    font-family:inherit;font-size:13px;font-weight:600;padding:7px 13px;
+    border-radius:9px;border:1px solid var(--line);background:var(--cream);
+    color:var(--ink-soft);cursor:pointer;transition:.15s;
+  }
+  .mode-toggle button.on{background:var(--ink);color:#fff;border-color:var(--ink);}
+
+  .prompt-box{
+    position:relative;background:#1B2130;border-radius:13px;padding:18px 18px 16px;
+    color:#EDEBE3;font-family:'JetBrains Mono',monospace;font-size:13.4px;line-height:1.75;
+    white-space:pre-wrap;word-break:keep-all;display:none;
+  }
+  .prompt-box.show{display:block;}
+  .prompt-box .ln{color:#7C8496;}
+  .copy-btn{
+    position:absolute;top:12px;right:12px;
+    display:flex;align-items:center;gap:6px;
+    background:var(--coral);color:#fff;border:none;border-radius:8px;
+    padding:7px 12px;font-family:'Pretendard',sans-serif;font-size:12.5px;font-weight:600;
+    cursor:pointer;transition:.15s;
+  }
+  .copy-btn:hover{background:var(--coral-deep);}
+  .copy-btn.copied{background:var(--teal);}
+  .copy-btn svg{width:13px;height:13px;}
+
+  .step-block{margin-bottom:16px;}
+  .step-label{
+    display:inline-flex;align-items:center;gap:6px;
+    font-size:12.5px;font-weight:700;padding:5px 12px;border-radius:999px;
+    margin-bottom:9px;
+  }
+  .step-label.s1{background:#FFE4DB;color:var(--coral-deep);}
+  .step-label.s2{background:#DCEFEE;color:var(--teal);}
+  .step-label.s3{background:#F1E9FB;color:#6B4FBB;}
+  .step-label.s4{background:#F1E3E3;color:#B23A3A;}
+
+  .demo-toggle{
+    display:flex;align-items:center;justify-content:space-between;
+    background:var(--teal-soft);color:var(--teal);font-weight:700;font-size:13.5px;
+    padding:12px 16px;border-radius:12px;cursor:pointer;user-select:none;
+    margin-bottom:0;transition:.15s;
+  }
+  .demo-toggle:hover{filter:brightness(0.97);}
+  .demo-toggle .chev{transition:.2s;flex:none;}
+  .demo-toggle.open{border-radius:12px 12px 0 0;}
+  .demo-toggle.open .chev{transform:rotate(180deg);}
+  .demo-frame{max-height:0;overflow:hidden;transition:max-height .3s ease;}
+  .demo-frame.open{max-height:600px;margin-bottom:16px;}
+  .demo-frame iframe{
+    width:100%;height:560px;border:1px solid var(--line);border-top:none;
+    border-radius:0 0 12px 12px;display:block;background:#f5f5f7;
+  }
+
+  .fill-note{
+    margin-top:10px;font-size:12.5px;color:var(--ink-soft);
+    background:var(--cream-deep);padding:8px 12px;border-radius:9px;
+  }
+  .fill-note b{color:var(--coral-deep);}
+
+  .gems-steps{
+    display:none;margin:14px 0 0;padding:0;list-style:none;
+  }
+  .gems-steps.show{display:block;}
+  .gems-steps li{
+    display:flex;gap:10px;font-size:13.5px;color:var(--ink-soft);
+    padding:6px 0;border-bottom:1px dashed var(--line);
+  }
+  .gems-steps li:last-child{border-bottom:none;}
+  .gems-steps li .num{
+    flex:none;width:20px;height:20px;border-radius:50%;background:var(--teal-soft);
+    color:var(--teal);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;
+  }
+
+  /* ---------- Quiz ---------- */
+  .quiz-shell{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:30px;box-shadow:var(--shadow);
+  }
+  .quiz-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:10px;}
+  .quiz-progress{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--ink-soft);}
+  .quiz-score{
+    font-weight:700;color:var(--coral-deep);background:#FFF1EC;padding:6px 12px;border-radius:999px;font-size:13.5px;
+  }
+  .progress-bar{height:6px;background:var(--cream-deep);border-radius:99px;overflow:hidden;margin-bottom:22px;}
+  .progress-fill{height:100%;background:var(--coral);width:0%;transition:width .3s ease;}
+  .q-text{font-family:'Gowun Batang',serif;font-size:19px;margin:0 0 18px;color:var(--ink);}
+  .q-options{display:grid;gap:10px;}
+  .q-options button{
+    text-align:left;padding:13px 16px;border-radius:11px;border:1.5px solid var(--line);
+    background:var(--cream);font-family:inherit;font-size:14.5px;color:var(--ink);cursor:pointer;transition:.15s;
+  }
+  .q-options button:hover{border-color:var(--coral);}
+  .q-options button.correct{background:#EAF7EE;border-color:#4CAF7D;color:#1F6B41;}
+  .q-options button.wrong{background:#FDECEA;border-color:var(--coral);color:var(--coral-deep);}
+  .q-options button:disabled{cursor:default;}
+  .q-feedback{margin-top:14px;font-size:13.5px;color:var(--ink-soft);min-height:20px;}
+  .quiz-nav{display:flex;justify-content:flex-end;margin-top:18px;}
+  .quiz-nav button{
+    background:var(--ink);color:#fff;border:none;padding:10px 20px;border-radius:10px;
+    font-family:inherit;font-weight:600;font-size:14px;cursor:pointer;opacity:.4;pointer-events:none;transition:.15s;
+  }
+  .quiz-nav button.ready{opacity:1;pointer-events:auto;}
+  .quiz-nav button:hover.ready{background:var(--coral-deep);}
+  .quiz-start,.quiz-end{text-align:center;padding:30px 10px;}
+  .quiz-start h3,.quiz-end h3{font-family:'Gowun Batang',serif;font-size:23px;margin:6px 0 10px;}
+  .quiz-start p,.quiz-end p{color:var(--ink-soft);font-size:14.5px;margin-bottom:20px;}
+  .big-btn{
+    background:var(--coral);color:#fff;border:none;padding:13px 26px;border-radius:12px;
+    font-family:inherit;font-weight:700;font-size:15px;cursor:pointer;transition:.15s;
+  }
+  .big-btn:hover{background:var(--coral-deep);}
+  .end-score{font-family:'JetBrains Mono',monospace;font-size:34px;color:var(--coral-deep);font-weight:700;margin:6px 0;}
+
+  .tip{
+    background:#FFF7E4;border:1px dashed var(--gold);border-radius:9px;
+    padding:9px 13px;font-size:12.8px;color:#8A6A15;margin-top:8px;
+  }
+
+  footer.foot{
+    text-align:center;color:var(--ink-soft);font-size:12.5px;margin-top:50px;
+    padding-top:20px;border-top:1px solid var(--line);
+  }
+
+  @media (max-width:640px){
+    .wrap{padding:20px 14px 70px;}
+    nav.tabs{gap:4px;padding:5px;}
+    nav.tabs button{
+      min-width:auto;flex-direction:column;gap:4px;
+      font-size:11px;padding:9px 4px;line-height:1.2;
+    }
+    nav.tabs button svg{width:16px;height:16px;}
+    .mission-head{padding-right:0;}
+    .stamp{position:static;display:inline-block;margin-top:8px;transform:none;}
+  }
+  @media (max-width:360px){
+    nav.tabs button{font-size:10px;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important;transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-blobs"><span></span><span></span><span></span></div>
+
+<div class="wrap">
+  <header class="top">
+    <div class="eyebrow"><span class="dot"></span>LEAD NEXT · 디지털새싹 · 1~2차시</div>
+    <h1 class="title">AI 파트너 <em>미션 다이어리</em></h1>
+    <p class="subtitle">도구를 넘어 파트너가 되는 AI를 직접 써보는 시간. 프롬프트로 미션을 요청하고, 배운 내용을 퀴즈로 확인해요.</p>
+
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="quiz">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.2 2.4c-.9.3-1.2.8-1.2 1.6M12 17h.01"/></svg>
+        <span class="lbl">학습정리퀴즈</span>
+      </button>
+      <button class="tab-btn" data-tab="prompts">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v12H7l-3 3V4z"/></svg>
+        <span class="lbl">실습 프롬프트</span>
+      </button>
+      <button class="tab-btn" data-tab="game">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="10" rx="4"/><path d="M7 10v4M5 12h4M15 11h.01M18 13h.01"/></svg>
+        <span class="lbl">보너스 바이브코딩</span>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ===================== QUIZ TAB ===================== -->
+    <section class="panel active" id="panel-quiz">
+      <div class="panel-head">
+        <h2>🤖 학습정리퀴즈</h2>
+        <p>1~2차시(슬라이드 1~27)에서 배운 내용, 다 같이 맞혀 볼까요?</p>
+      </div>
+
+      <div class="quiz-shell">
+        <div id="quiz-start" class="quiz-start">
+          <div style="font-size:40px;">🚀</div>
+          <h3>준비됐나요?</h3>
+          <p>문제는 총 <b id="q-total-label"></b>개! 하나씩 풀어봐요.</p>
+          <button class="big-btn" id="quiz-begin">시작하기</button>
+        </div>
+
+        <div id="quiz-body" style="display:none;">
+          <div class="quiz-top">
+            <span class="quiz-progress" id="q-progress">1 / 9</span>
+            <span class="quiz-score">⭐ <span id="q-score">0</span>점</span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" id="q-bar"></div></div>
+          <p class="q-text" id="q-text"></p>
+          <div class="q-options" id="q-options"></div>
+          <p class="q-feedback" id="q-feedback"></p>
+          <div class="quiz-nav"><button id="q-next">다음 →</button></div>
+        </div>
+
+        <div id="quiz-end" class="quiz-end" style="display:none;">
+          <div style="font-size:40px;">🎉</div>
+          <h3 id="q-end-title">참 잘했어요!</h3>
+          <div class="end-score"><span id="q-final">0</span> / <span id="q-final-total">9</span></div>
+          <p id="q-end-msg">AI와 AI 에이전트의 차이, 이제 확실히 알겠죠?</p>
+          <button class="big-btn" id="quiz-retry">🔁 다시 풀기</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PROMPTS TAB ===================== -->
+    <section class="panel" id="panel-prompts">
+
+      <div class="panel-head">
+        <h2>📝 실습 프롬프트 — 나만의 AI 에이전트 요청하기</h2>
+        <p>채팅 프롬프트는 화면을 보면서 나만의 상황에 맞게 직접 타이핑해보세요. 젬스 지침은 복사 버튼으로 그대로 가져다 쓰면 돼요.</p>
+      </div>
+
+      <!-- Mission 1 : 학습플래너 -->
+      <div class="mission-card m01">
+        <span class="stamp">MISSION 01</span>
+        <div class="mission-head">
+          <h3>📚 학습플래너 에이전트</h3>
+          <span class="tag">공부 스케줄 코치</span>
+        </div>
+        <p class="mission-desc">내 점수와 목표, 남은 기간을 알려주면 AI가 주차별 공부 스케줄을 짜줘요. 오늘은 이 미션을 <b>젬스(Gems)</b>로도 직접 만들어 봅니다.</p>
+
+        <div class="mode-toggle" data-group="m1">
+          <button class="on" data-mode="chat">💬 채팅 프롬프트</button>
+          <button data-mode="gems">💎 젬스 지침</button>
+        </div>
+
+        <div class="prompt-box show" data-group="m1" data-mode="chat">
+          <span id="m1-chat">나는 중학교 2학년이야.
+지난 시험에서 [과목]이 [현재 점수]점이었어.
+다음 시험에서는 [목표 점수]점 이상을 받고 싶어.
+시험까지 남은 기간은 [기간]이야.
+하루에 [공부 가능 시간]을 공부할 수 있어.
+내가 특히 약한 부분은 [취약 부분]이야.
+
+위 조건으로 [기간] 치 공부 스케줄을 주차별로 만들어 줘.
+매주 어떤 내용을 공부할지, 하루 배분 시간도 알려줘.</span>
+        </div>
+
+        <div class="prompt-box" data-group="m1" data-mode="gems">
+          <button class="copy-btn" data-copy="m1-gems">복사하기</button>
+          <span id="m1-gems">너는 중학생 전담 공부 스케줄 코치야.
+학생이 말을 걸면 항상 아래 정보를 먼저 질문해.
+
+1) 어떤 과목을 도와줄까?
+2) 지난 시험 점수가 몇 점이었어?
+3) 다음 시험에서 목표 점수는?
+4) 시험까지 남은 기간은?
+5) 하루에 공부할 수 있는 시간은 얼마야?
+6) 특히 약한 부분이 있어?
+
+정보를 모두 받으면 아래 형식으로 스케줄을 만들어줘.
+
+[스케줄 형식]
+- 주차별 목표와 공부 내용
+- 하루 시간 배분표 (예: 문법 40분 / 단어 20분)
+- 시험 전날 최종 점검 리스트
+
+항상 중학교 2학년 수준에 맞게 쉽고 친근한 말투로 대화해.
+스케줄을 짜준 뒤에는 "공부는 결국 네가 하는 거야! 화이팅!" 으로 마무리해.</span>
+        </div>
+
+        <ul class="gems-steps" data-group="m1">
+          <li><span class="num">1</span>Google Gemini 앱 → 하단 "Gems" 탭 → "+ 새 Gem 만들기"</li>
+          <li><span class="num">2</span>Gem 이름: <b>공부 스케줄 코치</b> 입력</li>
+          <li><span class="num">3</span>위 지침을 "지침" 칸에 붙여넣고 저장</li>
+          <li><span class="num">4</span>학생은 "안녕! 나 다음 달에 기말시험 있는데 스케줄 짜줘!"처럼 한 마디만 하면 Gem이 알아서 하나씩 물어봐요</li>
+        </ul>
+
+        <div class="fill-note"><b>[ ]</b> 부분만 자기 상황에 맞게 바꿔서 사용하세요. 구체적으로 쓸수록 결과가 좋아져요.</div>
+      </div>
+
+      <!-- Mission 2 : 여행계획 -->
+      <div class="mission-card m02">
+        <span class="stamp">MISSION 02</span>
+        <div class="mission-head">
+          <h3>✈️ 여행계획 에이전트</h3>
+          <span class="tag">제주 당일치기 비서</span>
+        </div>
+        <p class="mission-desc">인원, 예산, 취향, 이동 수단만 알려주면 시간대별 일정표와 예상 비용까지 만들어줘요.</p>
+
+        <div class="mode-toggle" data-group="m2">
+          <button class="on" data-mode="chat">💬 채팅 프롬프트</button>
+          <button data-mode="gems">💎 젬스 지침</button>
+        </div>
+
+        <div class="prompt-box show" data-group="m2" data-mode="chat">
+          <span id="m2-chat">나는 제주에 사는 중학교 2학년이야.
+[언제 - 예: 기말시험이 끝난 주말에] 놀러 가고 싶어.
+친구 [몇 명]이랑 함께 갈 거야.
+각자 쓸 수 있는 돈은 [예산]원이야.
+우리가 좋아하는 건 [취향 - 예: 카페, 바다, 액티비티]이야.
+이동은 [교통수단]으로 할 거야.
+
+제주에서 출발해서 [당일치기 or 1박2일] 여행 계획을 만들어 줘.
+시간대별로 어디서 뭘 할지, 예상 비용도 알려줘.</span>
+        </div>
+
+        <div class="prompt-box" data-group="m2" data-mode="gems">
+          <button class="copy-btn" data-copy="m2-gems">복사하기</button>
+          <span id="m2-gems">너는 제주에 사는 중학생을 위한 여행 계획 전문 비서야.
+학생이 말을 걸면 항상 아래 정보를 먼저 하나씩 물어봐.
+
+1) 언제 여행 가고 싶어? (시험 끝난 후? 주말?)
+2) 친구 몇 명이랑 함께 가?
+3) 각자 쓸 수 있는 예산은 얼마야?
+4) 좋아하는 게 뭐야? (맛집, 바다, 카페, 액티비티 중에)
+5) 이동 수단은? (버스, 도보, 자전거 등)
+6) 당일치기야, 아니면 1박2일이야?
+
+정보를 모두 받으면 아래 형식으로 여행 계획을 만들어줘.
+
+[여행 계획 형식]
+- 출발지: 제주
+- 시간대별 일정표 (예: 10:00 성산일출봉 도착)
+- 각 장소 설명과 예상 소요 시간
+- 예상 비용 내역 (1인 기준)
+- 이동 방법 (버스 노선 등)
+
+항상 중학교 2학년 눈높이에 맞게 신나고 친근한 말투로 대화해.
+계획을 다 짜준 뒤 "AI가 짜준 일정은 참고용이야. 가격이나 운영시간은 꼭 직접 검색해서 확인해!" 라고 꼭 말해줘.</span>
+        </div>
+
+        <ul class="gems-steps" data-group="m2">
+          <li><span class="num">1</span>Google Gemini 앱 → "Gems" 탭 → "+ 새 Gem 만들기"</li>
+          <li><span class="num">2</span>Gem 이름: <b>제주 여행 계획 비서</b> 입력</li>
+          <li><span class="num">3</span>위 지침을 붙여넣고 저장</li>
+          <li><span class="num">4</span>"시험 끝났어, 친구들이랑 놀 계획 짜줘!" 한 마디로 시작</li>
+        </ul>
+
+        <div class="fill-note"><b>[ ]</b> 부분만 바꿔서 사용하세요. AI 결과는 참고용! 가격·운영시간은 꼭 직접 확인해요.</div>
+      </div>
+    </section>
+
+    <!-- ===================== GAME TAB ===================== -->
+    <section class="panel" id="panel-game">
+      <div class="panel-head">
+        <h2>🎮 보너스 바이브코딩 — 게임 만들기</h2>
+        <p>한 번에 완성하지 않아요. <b>처음 → 수정 → 수정 → (에러나면 고치기)</b> 순서로 대화하듯 프롬프트를 이어서 보내면, 점점 더 완성도 있는 게임이 만들어져요.</p>
+      </div>
+
+      <div class="mission-card g01">
+        <span class="stamp">BONUS A</span>
+        <div class="mission-head">
+          <h3>🎯 숫자야구 게임</h3>
+          <span class="tag">Up &amp; Down</span>
+        </div>
+        <p class="mission-desc">컴퓨터가 정한 숫자를 힌트만 보고 맞추는 클래식 게임을 웹페이지로 만들어요.</p>
+
+        <div class="step-block">
+          <span class="step-label s1">1단계 · 처음</span>
+          <div class="prompt-box show">
+            <button class="copy-btn" data-copy="g1-s1">프롬프트 복사</button>
+            <span id="g1-s1">HTML/CSS/자바스크립트로 '숫자야구' 웹페이지를 만들어 줘. 컴퓨터가 1~100 사이의 숫자를 랜덤으로 정해. 사용자가 숫자를 입력하면 정답보다 큰지 작은지 Up/Down 힌트를 줘. 모바일에서도 잘 보이게 해 줘.</span>
+          </div>
+        </div>
+
+        <div class="step-block">
+          <span class="step-label s2">2단계 · 수정 (핵심!)</span>
+          <div class="prompt-box show">
+            <button class="copy-btn" data-copy="g1-s2">프롬프트 복사</button>
+            <span id="g1-s2">기회를 최대 7번으로 제한해서, 7번 안에 못 맞추면 패배 문구를 띄워 줘. 맞히면 몇 번 만에 맞혔는지 보여주고 '다시 하기' 버튼도 넣어 줘.</span>
+          </div>
+        </div>
+
+        <div class="step-block">
+          <span class="step-label s3">3단계 · 수정 (원하면)</span>
+          <div class="prompt-box show">
+            <button class="copy-btn" data-copy="g1-s3">프롬프트 복사</button>
+            <span id="g1-s3">웹페이지에 디자인을 입혀 줘. 깔끔하고 심플한 애플 스타일로, 지금까지 나온 Up/Down 힌트가 카드처럼 아래로 쌓이는 화면으로 다듬어 줘.</span>
+          </div>
+        </div>
+
+        <div class="step-block">
+          <span class="step-label s4">4단계 · 에러가 나면?</span>
+          <div class="prompt-box show">
+            <button class="copy-btn" data-copy="g1-s4">프롬프트 복사</button>
+            <span id="g1-s4">지금 코드에서 오류가 있으면 찾아서 고쳐 줘. (또는 에러 메시지를 그대로 붙여넣고) 이 에러는 뭐가 문제야?</span>
+          </div>
+        </div>
+
+        <div class="demo-toggle" data-target="demo-g1">
+          <span>🎮 완성 예시 플레이해보기</span>
+          <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+        <div class="demo-frame" id="demo-g1">
+          <iframe id="iframe-g1" title="숫자야구 게임 완성 예시" loading="lazy"></iframe>
+        </div>
+
+        <div class="tip">💡 POINT — 뭉뚱그려 한 번에 부탁하면 결과가 엉성해요. 1단계부터 하나씩, 구체적으로 이어서 부탁할수록 훨씬 좋은 결과가 나와요!</div>
+      </div>
+
+      <div class="mission-card g02">
+        <span class="stamp">BONUS B</span>
+        <div class="mission-head">
+          <h3>🍭 간식 이상형 월드컵</h3>
+          <span class="tag">16강 토너먼트</span>
+        </div>
+        <p class="mission-desc">내가 좋아하는 간식들로 이상형 월드컵을 만들어서 최애 간식을 뽑아봐요.</p>
+
+        <div class="step-block">
+          <span class="step-label s1">1단계 · 처음</span>
+          <div class="prompt-box show">
+            <button class="copy-btn" data-copy="g2-s1">프롬프트 복사</button>
+            <span id="g2-s1">HTML/CSS/자바스크립트로 '간식 이상형 월드컵' 웹페이지를 만들어 줘. 16강 토너먼트로, 화면에 간식 두 개가 나오면 하나를 클릭해서 다음 라운드로 올려. 라운드 이름(16강·8강·준결승·결승)을 표시하고, 마지막에 우승 간식을 크게 축하 화면으로 보여 줘. 모바일에서도 잘 보이게 해 줘.</span>
+          </div>
+        </div>
+
+        <div class="step-block">
+          <span class="step-label s2">2단계 · 수정 (핵심!)</span>
+          <div class="prompt-box show">
+            <button class="copy-btn" data-copy="g2-s2">프롬프트 복사</button>
+            <span id="g2-s2">네가 추천하는 50가지 간식 중에 내가 16개를 선택하게 하는 화면을 넣어서, 내가 다 선택하면 경기가 시작되게 바꿔 줘.</span>
+          </div>
+        </div>
+
+        <div class="step-block">
+          <span class="step-label s3">3단계 · 수정 (원하면)</span>
+          <div class="prompt-box show">
+            <button class="copy-btn" data-copy="g2-s3">프롬프트 복사</button>
+            <span id="g2-s3">글씨를 더 크고 알록달록하게, 간식을 클릭하면 살짝 커지는 애니메이션을 넣고, 버튼도 눌러보고 싶게 예쁘게 다듬어 줘.</span>
+          </div>
+        </div>
+
+        <div class="step-block">
+          <span class="step-label s4">4단계 · 에러가 나면?</span>
+          <div class="prompt-box show">
+            <button class="copy-btn" data-copy="g2-s4">프롬프트 복사</button>
+            <span id="g2-s4">지금 코드에서 오류가 있으면 찾아서 고쳐 줘. (또는 에러 메시지를 그대로 붙여넣고) 이 에러는 뭐가 문제야?</span>
+          </div>
+        </div>
+
+        <div class="demo-toggle" data-target="demo-g2">
+          <span>🎮 완성 예시 플레이해보기</span>
+          <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+        <div class="demo-frame" id="demo-g2">
+          <iframe id="iframe-g2" title="간식 이상형 월드컵 완성 예시" loading="lazy"></iframe>
+        </div>
+
+        <div class="tip">💡 POINT — 16개를 직접 고르게 하면 나만의 월드컵이 돼서 몰입도가 훨씬 올라가요. 친구들과 서로 다른 16개로 대결해봐도 좋아요!</div>
+      </div>
+    </section>
+
+
+  </main>
+
+  <footer class="foot">LEAD Next · 디지털새싹 사업 · 1~2차시 수업 도우미</footer>
+</div>
+
+<script>
+/* ---------------- Demo game (숫자야구) ---------------- */
+const numberGameHTML = `<!DOCTYPE html>
+<html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+  *{box-sizing:border-box;}
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
+    background:#f5f5f7;font-family:-apple-system,BlinkMacSystemFont,'Pretendard',sans-serif;padding:20px;}
+  .card{background:#fff;border-radius:20px;box-shadow:0 20px 40px -20px rgba(0,0,0,.15);
+    padding:30px 26px;max-width:340px;width:100%;text-align:center;}
+  h1{font-size:21px;margin:0 0 4px;color:#1d1d1f;}
+  p.sub{color:#6e6e73;font-size:13px;margin:0 0 18px;}
+  .tries{display:inline-flex;gap:5px;margin-bottom:16px;}
+  .tries span{width:9px;height:9px;border-radius:50%;background:#d2d2d7;transition:.2s;}
+  .tries span.used{background:#ff3b30;}
+  .input-row{display:flex;gap:8px;margin-bottom:12px;}
+  input[type=number]{flex:1;border:1.5px solid #d2d2d7;border-radius:12px;padding:11px 12px;
+    font-size:16px;text-align:center;outline:none;transition:.15s;width:0;}
+  input[type=number]:focus{border-color:#0071e3;}
+  button.go{background:#0071e3;color:#fff;border:none;border-radius:12px;padding:0 18px;
+    font-size:14px;font-weight:600;cursor:pointer;transition:.15s;}
+  button.go:hover{background:#0058b0;}
+  button.go:disabled{background:#d2d2d7;cursor:default;}
+  #msg{min-height:18px;font-size:12.5px;color:#ff3b30;margin-bottom:8px;}
+  #hints{display:flex;flex-direction:column;gap:6px;max-height:130px;overflow-y:auto;margin-bottom:14px;}
+  .hint-card{background:#f5f5f7;border-radius:10px;padding:7px 12px;font-size:12.8px;
+    color:#1d1d1f;display:flex;justify-content:space-between;}
+  .hint-card b{color:#0071e3;}
+  #result{display:none;}
+  #result h2{font-size:18px;margin:0 0 6px;}
+  #result p{color:#6e6e73;font-size:13px;margin:0 0 14px;}
+  .retry{background:#1d1d1f;color:#fff;border:none;border-radius:999px;padding:10px 22px;
+    font-size:13.5px;font-weight:600;cursor:pointer;}
+</style></head>
+<body>
+<div class="card">
+  <div id="playArea">
+    <h1>🎯 숫자야구</h1>
+    <p class="sub">1~100 사이 숫자, 7번 안에 맞혀보세요</p>
+    <div class="tries" id="tries"></div>
+    <div class="input-row">
+      <input type="number" id="guessInput" placeholder="숫자 입력">
+      <button class="go" id="goBtn">확인</button>
+    </div>
+    <div id="msg"></div>
+    <div id="hints"></div>
+  </div>
+  <div id="result">
+    <div style="font-size:34px;margin-bottom:6px;" id="resultEmoji"></div>
+    <h2 id="resultTitle"></h2>
+    <p id="resultDesc"></p>
+    <button class="retry" id="retryBtn">🔁 다시 하기</button>
+  </div>
+</div>
+<script>
+  let answer, tries, maxTries=7, over=false;
+  const triesEl=document.getElementById('tries');
+  const hintsEl=document.getElementById('hints');
+  const msgEl=document.getElementById('msg');
+  const input=document.getElementById('guessInput');
+  const goBtn=document.getElementById('goBtn');
+  const playArea=document.getElementById('playArea');
+  const resultBox=document.getElementById('result');
+  function init(){
+    answer=Math.floor(Math.random()*100)+1;
+    tries=0; over=false;
+    hintsEl.innerHTML=''; msgEl.textContent='';
+    input.value=''; input.disabled=false; goBtn.disabled=false;
+    playArea.style.display='block'; resultBox.style.display='none';
+    renderTries(); input.focus();
+  }
+  function renderTries(){
+    triesEl.innerHTML='';
+    for(let i=0;i<maxTries;i++){
+      const s=document.createElement('span');
+      if(i<tries) s.classList.add('used');
+      triesEl.appendChild(s);
+    }
+  }
+  function guess(){
+    if(over) return;
+    const v=Number(input.value);
+    if(!input.value || isNaN(v)){ msgEl.textContent='숫자를 입력해줘!'; return; }
+    if(v<1||v>100){ msgEl.textContent='1~100 사이 숫자를 입력해줘!'; return; }
+    msgEl.textContent='';
+    tries++; renderTries();
+    if(v===answer){ endGame(true); return; }
+    const hint=document.createElement('div');
+    hint.className='hint-card';
+    hint.innerHTML='<span>'+v+'</span><b>'+(v<answer?'UP \u2B06\uFE0F':'DOWN \u2B07\uFE0F')+'</b>';
+    hintsEl.prepend(hint);
+    input.value=''; input.focus();
+    if(tries>=maxTries){ endGame(false); }
+  }
+  function endGame(win){
+    over=true; input.disabled=true; goBtn.disabled=true;
+    playArea.style.display='none'; resultBox.style.display='block';
+    document.getElementById('resultEmoji').textContent = win ? '\u{1F389}' : '\u{1F622}';
+    document.getElementById('resultTitle').textContent = win ? '정답입니다!' : '아쉬워요!';
+    document.getElementById('resultDesc').textContent = win
+      ? tries+'번 만에 맞혔어요.'
+      : '정답은 '+answer+'였어요.';
+  }
+  goBtn.addEventListener('click',guess);
+  input.addEventListener('keydown',e=>{ if(e.key==='Enter') guess(); });
+  document.getElementById('retryBtn').addEventListener('click',init);
+  init();
+<\/script>
+</body></html>`;
+
+const demoIframeG1 = document.getElementById('iframe-g1');
+if(demoIframeG1){ demoIframeG1.srcdoc = numberGameHTML; }
+
+const snackGameHTML = `<!DOCTYPE html>
+<html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+  *{box-sizing:border-box;}
+  body{margin:0;min-height:100vh;background:#f5f5f7;font-family:-apple-system,BlinkMacSystemFont,'Pretendard',sans-serif;padding:22px 16px;}
+  .wrap{max-width:560px;margin:0 auto;text-align:center;}
+  h1{font-size:19px;margin:4px 0 4px;color:#1d1d1f;}
+  p.sub{color:#6e6e73;font-size:12.5px;margin:0 0 16px;}
+  .count{color:#0071e3;font-weight:700;}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:7px;margin-bottom:18px;}
+  .snack{background:#fff;border-radius:12px;padding:9px 3px;cursor:pointer;border:2px solid transparent;transition:.15s;box-shadow:0 2px 8px -4px rgba(0,0,0,.12);}
+  .snack:hover{transform:translateY(-1px);}
+  .snack .emoji{font-size:21px;}
+  .snack .name{font-size:10px;color:#1d1d1f;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .snack.sel{border-color:#0071e3;background:#eef6ff;}
+  .startBtn{background:#d2d2d7;color:#fff;border:none;border-radius:999px;padding:12px 26px;font-size:14px;font-weight:700;cursor:not-allowed;transition:.15s;}
+  .startBtn.ready{background:#0071e3;cursor:pointer;}
+  #gameScreen{display:none;}
+  .round{color:#0071e3;font-weight:700;font-size:13.5px;margin-bottom:14px;}
+  .match{display:flex;gap:12px;justify-content:center;}
+  .fighter{background:#fff;border-radius:16px;padding:20px 12px;cursor:pointer;box-shadow:0 10px 24px -14px rgba(0,0,0,.18);flex:1;max-width:170px;border:3px solid transparent;transition:.15s;}
+  .fighter:hover{border-color:#0071e3;transform:translateY(-2px);}
+  .fighter .emoji{font-size:40px;}
+  .fighter .name{font-size:14px;font-weight:700;color:#1d1d1f;margin-top:8px;}
+  #resultScreen{display:none;}
+  #resultScreen .emoji{font-size:60px;}
+  #resultScreen h2{font-size:18px;color:#1d1d1f;margin:6px 0 2px;}
+  #resultScreen .name{font-size:23px;font-weight:800;color:#0071e3;margin-bottom:16px;}
+  .retry{background:#1d1d1f;color:#fff;border:none;border-radius:999px;padding:11px 22px;font-size:13px;font-weight:700;cursor:pointer;}
+</style></head>
+<body>
+<div class="wrap">
+  <div id="selectScreen">
+    <h1>🍭 간식 이상형 월드컵</h1>
+    <p class="sub">50개 중 <span class="count" id="cnt">0</span>/16개를 선택하세요</p>
+    <div class="grid" id="grid"></div>
+    <button class="startBtn" id="startBtn">선택 완료 (경기 시작)</button>
+  </div>
+  <div id="gameScreen">
+    <div class="round" id="roundLabel"></div>
+    <div class="match" id="match"></div>
+  </div>
+  <div id="resultScreen">
+    <div class="emoji" id="winEmoji"></div>
+    <h2>우승 간식!</h2>
+    <div class="name" id="winName"></div>
+    <button class="retry" id="retryBtn">🔁 다시 하기</button>
+  </div>
+</div>
+<script>
+  var snacks = [
+    {n:'떡볶이',e:'🥘'},{n:'치킨',e:'🍗'},{n:'피자',e:'🍕'},{n:'햄버거',e:'🍔'},{n:'아이스크림',e:'🍦'},
+    {n:'초콜릿',e:'🍫'},{n:'라면',e:'🍜'},{n:'붕어빵',e:'🐟'},{n:'마카롱',e:'🧁'},{n:'과자',e:'🥨'},
+    {n:'젤리',e:'🍬'},{n:'감자튀김',e:'🍟'},{n:'도넛',e:'🍩'},{n:'케이크',e:'🍰'},{n:'팝콘',e:'🍿'},
+    {n:'호떡',e:'🍯'},{n:'김밥',e:'🍙'},{n:'순대',e:'🌭'},{n:'튀김',e:'🍤'},{n:'어묵',e:'🍢'},
+    {n:'탕후루',e:'🍓'},{n:'와플',e:'🧇'},{n:'쿠키',e:'🍪'},{n:'푸딩',e:'🍮'},{n:'사탕',e:'🍭'},
+    {n:'빵',e:'🍞'},{n:'샌드위치',e:'🥪'},{n:'타코야키',e:'🐙'},{n:'군밤',e:'🌰'},{n:'옥수수',e:'🌽'},
+    {n:'고구마',e:'🍠'},{n:'빙수',e:'🍧'},{n:'식혜',e:'🥤'},{n:'우유',e:'🥛'},{n:'커피',e:'☕'},
+    {n:'스테이크',e:'🥩'},{n:'파스타',e:'🍝'},{n:'만두',e:'🥟'},{n:'카레',e:'🍛'},{n:'비빔밥',e:'🍚'},
+    {n:'갈비',e:'🍖'},{n:'족발',e:'🥓'},{n:'보쌈',e:'🥩'},{n:'샐러드',e:'🥗'},{n:'요거트',e:'🥣'},
+    {n:'견과류',e:'🥜'},{n:'치즈',e:'🧀'},{n:'수박',e:'🍉'},{n:'딸기',e:'🍓'},{n:'바나나',e:'🍌'}
+  ];
+  var selected = [];
+  var grid = document.getElementById('grid');
+  snacks.forEach(function(s){
+    var el = document.createElement('div');
+    el.className = 'snack';
+    el.innerHTML = '<div class="emoji">'+s.e+'</div><div class="name">'+s.n+'</div>';
+    el.addEventListener('click', function(){ toggle(el, s); });
+    grid.appendChild(el);
+  });
+  function toggle(el, s){
+    var i = selected.indexOf(s);
+    if(i>-1){
+      selected.splice(i,1);
+      el.classList.remove('sel');
+    } else if(selected.length<16){
+      selected.push(s);
+      el.classList.add('sel');
+    }
+    document.getElementById('cnt').textContent = selected.length;
+    var btn = document.getElementById('startBtn');
+    if(selected.length===16){ btn.classList.add('ready'); } else { btn.classList.remove('ready'); }
+  }
+  document.getElementById('startBtn').addEventListener('click', function(){
+    if(selected.length!==16) return;
+    document.getElementById('selectScreen').style.display='none';
+    document.getElementById('gameScreen').style.display='block';
+    startTournament();
+  });
+
+  var roundNames = ['16강','8강','준결승','결승'];
+  var roundIdx, pool, matchIdx, nextPool;
+  function startTournament(){
+    pool = selected.slice();
+    roundIdx = 0; matchIdx = 0; nextPool = [];
+    renderMatch();
+  }
+  function renderMatch(){
+    if(pool.length<=1){ showWinner(); return; }
+    document.getElementById('roundLabel').textContent = roundNames[roundIdx] || '결승';
+    var m = document.getElementById('match');
+    m.innerHTML = '';
+    var a = pool[matchIdx], b = pool[matchIdx+1];
+    [a,b].forEach(function(s){
+      var card = document.createElement('div');
+      card.className = 'fighter';
+      card.innerHTML = '<div class="emoji">'+s.e+'</div><div class="name">'+s.n+'</div>';
+      card.addEventListener('click', function(){ pick(s); });
+      m.appendChild(card);
+    });
+  }
+  function pick(s){
+    nextPool.push(s);
+    matchIdx += 2;
+    if(matchIdx>=pool.length){
+      pool = nextPool; nextPool=[]; matchIdx=0; roundIdx++;
+    }
+    renderMatch();
+  }
+  function showWinner(){
+    document.getElementById('gameScreen').style.display='none';
+    var w = pool[0];
+    document.getElementById('winEmoji').textContent = w.e;
+    document.getElementById('winName').textContent = w.n;
+    document.getElementById('resultScreen').style.display='block';
+  }
+  document.getElementById('retryBtn').addEventListener('click', function(){
+    location.reload();
+  });
+<\/script>
+</body></html>
+`;
+const demoIframeG2 = document.getElementById('iframe-g2');
+if(demoIframeG2){ demoIframeG2.srcdoc = snackGameHTML; }
+
+document.querySelectorAll('.demo-toggle').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    btn.classList.toggle('open');
+    const frame = document.getElementById(btn.dataset.target);
+    if(frame) frame.classList.toggle('open');
+  });
+});
+
+/* ---------------- Tabs ---------------- */
+document.querySelectorAll('.tab-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('panel-'+btn.dataset.tab).classList.add('active');
+  });
+});
+
+/* ---------------- Mode toggle (chat / gems) ---------------- */
+document.querySelectorAll('.mode-toggle').forEach(group=>{
+  const g = group.dataset.group;
+  group.querySelectorAll('button').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      group.querySelectorAll('button').forEach(b=>b.classList.remove('on'));
+      btn.classList.add('on');
+      const mode = btn.dataset.mode;
+      document.querySelectorAll('.prompt-box[data-group="'+g+'"]').forEach(box=>{
+        box.classList.toggle('show', box.dataset.mode===mode);
+      });
+      const steps = document.querySelector('.gems-steps[data-group="'+g+'"]');
+      if(steps){ steps.classList.toggle('show', mode==='gems'); }
+    });
+  });
+});
+
+/* ---------------- Copy buttons ---------------- */
+document.querySelectorAll('.copy-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const target = document.getElementById(btn.dataset.copy);
+    const text = target.innerText;
+    const done = ()=>{
+      const original = btn.textContent;
+      btn.textContent = '복사 완료!';
+      btn.classList.add('copied');
+      setTimeout(()=>{ btn.textContent = original; btn.classList.remove('copied'); }, 1600);
+    };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(()=>{
+        fallbackCopy(text); done();
+      });
+    } else {
+      fallbackCopy(text); done();
+    }
+  });
+});
+function fallbackCopy(text){
+  const ta = document.createElement('textarea');
+  ta.value = text; document.body.appendChild(ta); ta.select();
+  try{ document.execCommand('copy'); }catch(e){}
+  document.body.removeChild(ta);
+}
+
+/* ---------------- Quiz ---------------- */
+const questions = [
+  {q:'AI를 한 문장으로 표현한다면?', opts:['사람처럼 배우고 판단하려는 컴퓨터 기술','전기를 저장하는 장치','인터넷 검색 엔진의 다른 이름','종이 사전을 스캔한 파일'], a:0},
+  {q:'2016년, AI가 바둑 세계 챔피언 이세돌을 이긴 사건의 주인공은?', opts:['시리(Siri)','알파고','왓슨','딥블루'], a:1},
+  {q:'ChatGPT, 뤼튼, Gemini처럼 글·이미지·코드를 직접 만들어내는 AI를 뭐라고 부를까요?', opts:['생성형 AI','계산형 AI','저장형 AI','검색형 AI'], a:0},
+  {q:'"백과사전처럼 질문에 답만 하는 AI"와 "스스로 계획해서 실행까지 하는 AI"를 비교할 때, 후자를 뭐라고 부를까요?', opts:['일반 AI','AI 에이전트','AI 서버','AI 데이터베이스'], a:1},
+  {q:'AI 에이전트가 일하는 원리인 "지각-생각-행동" 중, 목표 달성을 위한 계획을 세우는 단계는?', opts:['지각(Perceive)','생각(Reasoning)','행동(Action)','저장(Storage)'], a:1},
+  {q:'다음 중 AI 에이전트 활용 사례가 아닌 것은?', opts:['개인 맞춤 학습 스케줄을 짜는 AI 튜터','오류를 스스로 찾아 고치는 코딩 에이전트','전원이 꺼진 낡은 계산기','수확 시기를 관리하는 스마트팜 시스템'], a:2},
+  {q:'좋은 프롬프트의 조건으로 알맞은 것은?', opts:['최대한 짧고 막연하게 쓴다','학년·과목·목표·기간처럼 구체적인 정보를 담는다','AI가 알아서 다 채워주니 아무렇게나 써도 된다','영어로만 써야 한다'], a:1},
+  {q:'AI가 없는 라이브러리를 있는 것처럼 말하거나 틀린 문법을 자신 있게 알려주는 현상을 무엇이라 할까요?', opts:['업데이트','할루시네이션(환각)','로그인 오류','캐시 삭제'], a:1},
+  {q:'"AI 에이전트가 스케줄을 짜줘도, 결국 공부하고 여행 가는 건 누구일까요?', opts:['AI 자신','옆 친구','나(사용자)','선생님'], a:2}
+];
+
+let qIndex = 0, qScore = 0, qAnswered = false;
+const elStart = document.getElementById('quiz-start');
+const elBody = document.getElementById('quiz-body');
+const elEnd = document.getElementById('quiz-end');
+document.getElementById('q-total-label').textContent = questions.length;
+document.getElementById('q-final-total').textContent = questions.length;
+
+document.getElementById('quiz-begin').addEventListener('click', startQuiz);
+document.getElementById('quiz-retry').addEventListener('click', startQuiz);
+document.getElementById('q-next').addEventListener('click', nextQuestion);
+
+function startQuiz(){
+  qIndex = 0; qScore = 0;
+  elStart.style.display='none'; elEnd.style.display='none'; elBody.style.display='block';
+  document.getElementById('q-score').textContent = 0;
+  renderQuestion();
+}
+function renderQuestion(){
+  qAnswered = false;
+  const item = questions[qIndex];
+  document.getElementById('q-progress').textContent = (qIndex+1)+' / '+questions.length;
+  document.getElementById('q-bar').style.width = ((qIndex)/questions.length*100)+'%';
+  document.getElementById('q-text').textContent = item.q;
+  document.getElementById('q-feedback').textContent = '';
+  const optWrap = document.getElementById('q-options');
+  optWrap.innerHTML='';
+  item.opts.forEach((opt,i)=>{
+    const b = document.createElement('button');
+    b.textContent = opt;
+    b.addEventListener('click',()=>selectAnswer(i,b));
+    optWrap.appendChild(b);
+  });
+  document.getElementById('q-next').classList.remove('ready');
+}
+function selectAnswer(i,btn){
+  if(qAnswered) return;
+  qAnswered = true;
+  const item = questions[qIndex];
+  const buttons = document.querySelectorAll('#q-options button');
+  buttons.forEach(b=>b.disabled=true);
+  if(i===item.a){
+    btn.classList.add('correct');
+    qScore++;
+    document.getElementById('q-score').textContent = qScore;
+    document.getElementById('q-feedback').textContent = '✅ 정답이에요!';
+  } else {
+    btn.classList.add('wrong');
+    buttons[item.a].classList.add('correct');
+    document.getElementById('q-feedback').textContent = '❌ 아쉬워요! 정답은 "'+item.opts[item.a]+'"예요.';
+  }
+  document.getElementById('q-next').classList.add('ready');
+}
+function nextQuestion(){
+  if(!qAnswered) return;
+  qIndex++;
+  if(qIndex >= questions.length){
+    endQuiz();
+  } else {
+    renderQuestion();
+  }
+}
+function endQuiz(){
+  document.getElementById('q-bar').style.width='100%';
+  elBody.style.display='none'; elEnd.style.display='block';
+  document.getElementById('q-final').textContent = qScore;
+  const ratio = qScore/questions.length;
+  let title='참 잘했어요!', msg='AI와 AI 에이전트의 차이, 이제 확실히 알겠죠?';
+  if(ratio<0.5){ title='다시 한 번 복습해볼까요?'; msg='강사님과 함께 슬라이드를 다시 살펴봐요!'; }
+  else if(ratio<1){ title='잘했어요!'; msg='조금만 더 복습하면 완벽할 거예요.'; }
+  document.getElementById('q-end-title').textContent = title;
+  document.getElementById('q-end-msg').textContent = msg;
+}
+</script>
+</body>
+</html>
